@@ -127,7 +127,7 @@ Here’s another example: what happens when you apply a function to a list?
 Lists are functors too! Here’s the definition:
 
 ```
-class List(builtins.list, ø.monad.Monad, ø.monoid.Monoid, ø.applicative.Applicative, ø.functor.Functor)
+class List(Monad, Monoid, Applicative, Functor, list)
 ```
 
 Okay, okay, one last example: what happens when you apply a function to another function?
