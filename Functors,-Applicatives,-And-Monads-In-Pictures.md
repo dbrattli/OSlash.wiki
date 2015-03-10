@@ -24,6 +24,18 @@ class Maybe(Monad, Monoid, Applicative, Functor, metaclass=ABCMeta):
     exceptional cases without resorting to drastic measures such as error.
     """
     ...
+
+class Just(Maybe):
+    """Represents a value of type Maybe that contains a value (represented as
+    Just a).
+    """
+    ...
+
+class Nothing(Maybe):
+    """Represents an empty Maybe that holds nothing (in which case it has the
+    value of Nothing).
+    """
+    ...
 ```
 
 In a second we’ll see how function application is different when something is a Just a versus a Nothing. First let’s talk about Functors!
