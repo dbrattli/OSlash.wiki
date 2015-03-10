@@ -178,7 +178,7 @@ But our functions are wrapped in a context too!
 
 ![](http://adit.io/imgs/functors/function_and_context.png)
 
-Yeah. Let that sink in. Applicatives don’t kid around. Control.Applicative defines <*>, which knows how to apply a function wrapped in a context to a value wrapped in a context:
+Yeah. Let that sink in. Applicatives don’t kid around. Applicative defines `*` (<*> in Haskell), which knows how to apply a function wrapped in a context to a value wrapped in a context:
 
 ![](http://adit.io/imgs/functors/applicative_just.png)
 
@@ -227,7 +227,7 @@ Just 10
 Just 15
 ```
 
-And hey! There’s a function called `liftA2` that does the same thing:
+And hey! There’s a method called `liftA2` that does the same thing:
 
 ```python
 >>> Just(5).lift_a2(lambda x,y: x*y, Just(3))
