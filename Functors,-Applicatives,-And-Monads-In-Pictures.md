@@ -16,13 +16,14 @@ Now when you apply a function to this value, you’ll get different results **de
 
 ![](http://adit.io/imgs/functors/context.png)
 
-```
-class Maybe(ø.monad.Monad, ø.monoid.Monoid, ø.applicative.Applicative, ø.functor.Functor)
- |  The Maybe type encapsulates an optional value. A value of type Maybe a
- |  either contains a value of (represented as Just a), or it is empty
- |  (represented as Nothing). Using Maybe is a good way to deal with errors or
- |  exceptional cases without resorting to drastic measures such as error.
- ...
+```python
+class Maybe(Monad, Monoid, Applicative, Functor, metaclass=ABCMeta):
+    """The Maybe type encapsulates an optional value. A value of type Maybe a
+    either contains a value of (represented as Just a), or it is empty
+    (represented as Nothing). Using Maybe is a good way to deal with errors or
+    exceptional cases without resorting to drastic measures such as error.
+    """
+    ...
 ```
 
 In a second we’ll see how function application is different when something is a Just a versus a Nothing. First let’s talk about Functors!
