@@ -137,10 +137,10 @@ But in Python:
 find_post(1).fmap(get_post_title)
 ```
 
-If `find_post()` returns a post, we will get the title with `get_post_title`. If it returns `Nothing`, we will return `Nothing`! Pretty neat, huh? <$> is the infix version of `fmap`, so you will often see this instead:
+If `find_post()` returns a post, we will get the title with `get_post_title`. If it returns `Nothing`, we will return `Nothing`! Pretty neat, huh? `%` (`<$>` in Haskell) is the infix version of `fmap`, so you will often see this instead:
 
 ```python
-get_post_title & find_post(1)
+get_post_title % find_post(1)
 ```
 
 Here’s another example: what happens when you apply a function to a list?
@@ -192,7 +192,7 @@ But our functions are wrapped in a context too!
 
 ![](http://adit.io/imgs/functors/function_and_context.png)
 
-Yeah. Let that sink in. Applicatives don’t kid around. Applicative defines `*` (<*> in Haskell), which knows how to apply a function wrapped in a context to a value wrapped in a context:
+Yeah. Let that sink in. Applicatives don’t kid around. Applicative defines `*` (`<*>` in Haskell), which knows how to apply a function wrapped in a context to a value wrapped in a context:
 
 ![](http://adit.io/imgs/functors/applicative_just.png)
 
