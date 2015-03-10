@@ -1,4 +1,4 @@
-> This is a translation of [Functors, Applicatives, And Monads In Pictures](http://adit.io/posts/2013-04-17-functors,_applicatives,_and_monads_in_pictures.html). This time we try and translate it from Haskell to Python.
+> This is a translation of [Functors, Applicatives, And Monads In Pictures](http://adit.io/posts/2013-04-17-functors,_applicatives,_and_monads_in_pictures.html). This time we tried to translate it from Haskell into Python.
 
 Here’s a simple value:
 
@@ -155,7 +155,7 @@ The result is just another function!
 
 So functions are Functors too!
 
-> Note: Functions are not really `Functors` in Python, but you could see that it was actually quite easy to define an `fmap` function in Python that could compose functions.
+> Note: Functions are not really `Functors` in Python, but you could see that it was actually quite easy to define an `fmap` function in Python that made it possible for us to compose functions.
 
 When you use fmap on a function, you’re just doing function composition!
 
@@ -190,4 +190,24 @@ Using `*` can lead to some interesting situations. For example:
 ![](http://adit.io/imgs/functors/applicative_list.png)
 
 Here’s something you can do with Applicatives that you can’t do with Functors. How do you apply a function that takes two arguments to two wrapped values?
+
+```python
+>>> (lambda x,y: x+y) << Just(5)
+Just functools.partial(<function <lambda> at 0x1003c1bf8>, 5)
+```
+```python
+>> Just(lambda x: x+5) << Just(5)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: unsupported operand type(s) for <<: 'Just' and 'Just'
+```
+
+Applicatives
+
+```python
+>>> (lambda x,y: x+y) << Just(5)
+Just functools.partial(<function <lambda> at 0x1003c1bf8>, 5)
+>>> Just(lambda x: x+5) * Just(5)
+Just 10
+```
 
