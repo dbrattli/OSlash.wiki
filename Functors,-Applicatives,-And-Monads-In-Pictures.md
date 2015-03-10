@@ -1,5 +1,12 @@
 > This is a translation of [Functors, Applicatives, And Monads In Pictures](http://adit.io/posts/2013-04-17-functors,_applicatives,_and_monads_in_pictures.html). This time we tried to translate it from English to some other language, but from Haskell into Python. Hopefully this should make the article much easier to understand for people who don't know Haskell.
 
+How to make the examples work with Python:
+```bash
+$ pip3 install oslash
+python3
+>>> from oslash import *
+```
+
 Here’s a simple value:
 
 ![](http://adit.io/imgs/functors/value.png)
