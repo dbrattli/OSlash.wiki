@@ -37,7 +37,7 @@ When a value is wrapped in a context, you can’t apply a normal function to it:
 This is where `fmap` comes in. `fmap` is from the street, `fmap` is hip to contexts. fmap knows how to apply functions to values that are wrapped in a context. For example, suppose you want to apply `(+3)` to `Just 2`. Use `fmap`:
 
 ```python
-> Just(2).fmap(lambda x: x+3)
+>>> Just(2).fmap(lambda x: x+3)
 Just 5
 ```
 
@@ -66,7 +66,7 @@ A Functor is any data type that defines how `fmap` applies to it. Here’s how `
 So we can do this:
 
 ```python
-> Just(2).fmap(lambda x: x+3)
+>>> Just(2).fmap(lambda x: x+3)
 Just 5
 ```
 
@@ -98,7 +98,7 @@ So then you’re like, alright `fmap`, please apply `lambda x: x+3` to a Nothing
 ![](http://adit.io/imgs/functors/fmap_nothing.png)
 
 ```python
-> Nothing().fmap(lambda x: x+3)
+>>> Nothing().fmap(lambda x: x+3)
 Nothing
 ```
 
