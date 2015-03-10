@@ -285,7 +285,7 @@ What if we feed it a wrapped value?
 
 ![](http://adit.io/imgs/functors/half_ouch.png)
 
-We need to use `>>` (>>= in Haskell) to shove our wrapped value into the function. Here’s a photo of >>=:
+We need to use `>>` (`>>=` in Haskell) to shove our wrapped value into the function. Here’s a photo of `>>`:
 
 ![](http://adit.io/imgs/functors/plunger.jpg)
 
@@ -314,7 +314,7 @@ class Monad(metaclass=ABCMeta):
         """
 ```
 
-Where bind (>> in Python, >>= in Haskell) is:
+Where bind (`>>` in Python, `>>=` in Haskell) is:
 
 ![](http://adit.io/imgs/functors/bind_def.png)
 
