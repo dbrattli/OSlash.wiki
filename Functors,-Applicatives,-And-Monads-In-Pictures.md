@@ -22,7 +22,7 @@ class Maybe(ø.monad.Monad, ø.monoid.Monoid, ø.applicative.Applicative, ø.fun
  |  either contains a value of (represented as Just a), or it is empty
  |  (represented as Nothing). Using Maybe is a good way to deal with errors or
  |  exceptional cases without resorting to drastic measures such as error.
- |
+ ...
 ```
 
 In a second we’ll see how function application is different when something is a Just a versus a Nothing. First let’s talk about Functors!
@@ -73,7 +73,7 @@ class Just(Maybe):
             result = partial(mapper, value)
 
         return Just(result)
-
+```
 ```python
 class Nothing(Maybe):
     def fmap(self, _) -> Maybe:
@@ -192,22 +192,60 @@ Using `*` can lead to some interesting situations. For example:
 Here’s something you can do with Applicatives that you can’t do with Functors. How do you apply a function that takes two arguments to two wrapped values?
 
 ```python
->>> (lambda x,y: x+y) << Just(5)
+>>> (lambda x,y: x+y) % Just(5)
 Just functools.partial(<function <lambda> at 0x1003c1bf8>, 5)
-```
-```python
->> Just(lambda x: x+5) << Just(5)
+>> Just(lambda x: x+5) % Just(5)
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
 TypeError: unsupported operand type(s) for <<: 'Just' and 'Just'
 ```
 
-Applicatives
+Applicatives:
 
 ```python
->>> (lambda x,y: x+y) << Just(5)
+>>> (lambda x,y: x+y) % Just(5)
 Just functools.partial(<function <lambda> at 0x1003c1bf8>, 5)
 >>> Just(lambda x: x+5) * Just(5)
 Just 10
 ```
 
+`Applicative` pushes `Functor` aside. “Big boys can use functions with any number of arguments,” it says. “Armed with `%` and `*`, I can take any function that expects any number of unwrapped values. Then I pass it all wrapped values, and I get a wrapped value out! AHAHAHAHAH!”
+
+```python
+>>> (lambda x,y: x*y) % Just(5) * Just(3)
+Just 15
+```
+
+And hey! There’s a function called `liftA2` that does the same thing:
+
+```python
+>>> Just(5).lift_a2(lambda x,y: x*y, Just(3))
+Just 15
+```
+
+# Monads
+
+How to learn about Monads:
+
+1. Get a PhD in computer science.
+2. Throw it away because you don’t need it for this section!
+
+Monads add a new twist.
+
+Functors apply a function to a wrapped value:
+
+![](http://adit.io/imgs/functors/fmap.png)
+
+Applicatives apply a wrapped function to a wrapped value:
+
+![](http://adit.io/imgs/functors/applicative.png)
+
+Monads apply a function that returns a wrapped value to a wrapped value. Monads have a function `>>` (>>= in Haskell) (pronounced “bind”) to do this.
+
+Let’s see an example. Good ol’ Maybe is a monad:
+
+![](http://adit.io/imgs/functors/context.png)
+
+Just a monad hanging out
+
+Suppose `half` is a function that only works on even numbers:
