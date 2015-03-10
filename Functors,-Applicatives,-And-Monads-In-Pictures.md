@@ -47,9 +47,17 @@ Just 5
 
 # Just what is a Functor, really?
 
-Functor is a typeclass. Here’s the definition:
+Functor is an Abstract Base Class (typeclass in Haskell). Here’s the definition:
 
 ![](http://adit.io/imgs/functors/functor_def.png)
+
+In Python:
+```python
+class Functor(metaclass=ABCMeta):
+    @abstractmethod
+    def fmap(self, func) -> "Functor":
+        return NotImplemented
+```
 
 A Functor is any data type that defines how `fmap` applies to it. Here’s how `fmap` works:
 
