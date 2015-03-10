@@ -194,7 +194,8 @@ Here’s something you can do with Applicatives that you can’t do with Functor
 ```python
 >>> (lambda x,y: x+y) % Just(5)
 Just functools.partial(<function <lambda> at 0x1003c1bf8>, 5)
->> Just(lambda x: x+5) % Just(5)
+
+>>> Just(lambda x: x+5) % Just(5)
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
 TypeError: unsupported operand type(s) for <<: 'Just' and 'Just'
@@ -205,6 +206,7 @@ Applicatives:
 ```python
 >>> (lambda x,y: x+y) % Just(5)
 Just functools.partial(<function <lambda> at 0x1003c1bf8>, 5)
+
 >>> Just(lambda x: x+5) * Just(5)
 Just 10
 ```
