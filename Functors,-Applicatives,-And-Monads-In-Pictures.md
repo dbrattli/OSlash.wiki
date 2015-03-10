@@ -75,12 +75,7 @@ And `fmap` magically applies this function, because `Maybe` is a `Functor`. It s
 ```python
 class Just(Maybe):
     def fmap(self, mapper) -> Maybe:
-        value = self._get_value()
-        try:
-            result = mapper(value)
-        except TypeError:
-            result = partial(mapper, value)
-
+        result = ...
         return Just(result)
 ```
 ```python
@@ -260,3 +255,75 @@ Let’s see an example. Good ol’ Maybe is a monad:
 Just a monad hanging out
 
 Suppose `half` is a function that only works on even numbers:
+
+```python
+half = lambda x: Just(x // 2) if (x % 2== 0) else Nothing()
+```
+
+![](http://adit.io/imgs/functors/half.png)
+
+What if we feed it a wrapped value?
+
+![](http://adit.io/imgs/functors/half_ouch.png)
+
+We need to use `>>` (>>= in Haskell) to shove our wrapped value into the function. Here’s a photo of >>=:
+
+![](http://adit.io/imgs/functors/plunger.jpg)
+
+Here’s how it works:
+
+```python
+>>> Just(3) >> half
+Nothing
+>>> Just(4) >> half
+Just 2
+>>> Nothing() >> half
+Nothing
+```
+
+What’s happening inside? Monad is another Abstract Base Class (typeclass in Haskell). Here’s a partial definition:
+
+```python
+class Monad(metaclass=ABCMeta):
+    @abstractmethod
+    def bind(self, func) -> "Monad":
+        """
+        :param Monad[A] self:
+        :param Callable[[A], Monad[B]] func:
+        :rtype: Monad[B]
+        :returns: New Monad wrapping B
+        """
+```
+
+Where bind (>> in Python, >>= in Haskell) is:
+
+![](http://adit.io/imgs/functors/bind_def.png)
+
+So `Maybe` is a Monad:
+
+```python
+class Maybe(Monad, Monoid, Applicative, Functor, metaclass=ABCMeta):
+```
+
+Here it is in action with a Just 3!
+
+![](http://adit.io/imgs/functors/monad_just.png)
+
+And if you pass in a `Nothing` it’s even simpler:
+
+![](http://adit.io/imgs/functors/monad_nothing.png)
+
+You can also chain these calls:
+
+```python
+>>> Just(20) >> half >> half >> half
+Nothing
+```
+
+![](http://adit.io/imgs/functors/monad_chain.png)
+
+Cool stuff! So now we know that Maybe is a Functor, an Applicative, and a Monad.
+
+Now let’s mosey on over to another example: the `IO` monad:
+
+TBW
