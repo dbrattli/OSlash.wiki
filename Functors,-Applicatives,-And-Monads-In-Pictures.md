@@ -74,7 +74,120 @@ class Just(Maybe):
 
         return Just(result)
 
+```python
 class Nothing(Maybe):
     def fmap(self, _) -> Maybe:
         return Nothing()
 ```
+
+Here’s what is happening behind the scenes when we write `Just(2).fmap(lambda x: x+3)`:
+
+![](http://adit.io/imgs/functors/fmap_just.png)
+
+So then you’re like, alright `fmap`, please apply `lambda x: x+3` to a Nothing?
+
+![](http://adit.io/imgs/functors/fmap_nothing.png)
+
+```python
+> Nothing().fmap(lambda x: x+3)
+Nothing
+```
+
+![](http://adit.io/imgs/functors/bill.png)
+
+_Bill O’Reilly being totally ignorant about the Maybe functor_
+
+Like Morpheus in the Matrix, `fmap` knows just what to do; you start with `Nothing`, and you end up with `Nothing`! `fmap` is zen. Now it makes sense why the `Maybe` data type exists. For example, here’s how you work with a database record in a language without `Maybe`:
+
+```python
+post = Post.find_by_id(1)
+if post
+  return post.title
+else
+  return nil
+end
+```
+
+But in Python:
+
+```python
+find_post(1).fmap(get_post_title)
+```
+
+If `find_post()` returns a post, we will get the title with `get_post_title`. If it returns `Nothing`, we will return `Nothing`! Pretty neat, huh? <$> is the infix version of `fmap`, so you will often see this instead:
+
+```python
+get_post_title & find_post(1)
+```
+
+Here’s another example: what happens when you apply a function to a list?
+
+![](http://adit.io/imgs/functors/fmap_list.png)
+
+Lists are functors too! Here’s the definition:
+
+```
+class List(builtins.list, ø.monad.Monad, ø.monoid.Monoid, ø.applicative.Applicative, ø.functor.Functor)
+```
+
+Okay, okay, one last example: what happens when you apply a function to another function?
+
+```python
+fmap(lambda x: x:+2, lambda y: y+3)
+```
+
+![](http://adit.io/imgs/functors/function_with_value.png)
+
+Here’s a function applied to another function:
+
+![](http://adit.io/imgs/functors/fmap_function.png)
+
+The result is just another function!
+
+```python
+>>> def fmap(f, g):
+...   return lambda x: g(f(x))
+...
+>>> foo = fmap(lambda x: x+3, lambda y: y+2)
+>>> foo(10)
+15
+```
+
+So functions are Functors too!
+
+> Note: Functions are not really `Functors` in Python, but you could see that it was actually quite easy to define an `fmap` function in Python that could compose functions.
+
+When you use fmap on a function, you’re just doing function composition!
+
+# Applicatives
+
+Applicatives take it to the next level. With an applicative, our values are wrapped in a context, just like Functors:
+
+![](http://adit.io/imgs/functors/value_and_context.png)
+
+But our functions are wrapped in a context too!
+
+![](http://adit.io/imgs/functors/function_and_context.png)
+
+Yeah. Let that sink in. Applicatives don’t kid around. Control.Applicative defines <*>, which knows how to apply a function wrapped in a context to a value wrapped in a context:
+
+![](http://adit.io/imgs/functors/applicative_just.png)
+
+i.e:
+
+```python
+>>> Just(lambda x: x+3) * Just(2) == Just(5)
+True
+```
+
+Using `*` can lead to some interesting situations. For example:
+
+```python
+>> List([lambda x: x*2, lambda y: y+3]) * List([1, 2, 3])
+[2, 4, 6, 4, 5, 6]
+```
+
+![](http://adit.io/imgs/functors/applicative_list.png)
+
+Here’s something you can do with Applicatives that you can’t do with Functors. How do you apply a function that takes two arguments to two wrapped values?
+
