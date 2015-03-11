@@ -345,4 +345,9 @@ Cool stuff! So now we know that Maybe is a Functor, an Applicative, and a Monad.
 
 Now let’s mosey on over to another example: the `IO` monad:
 
-TBW
+![](http://adit.io/imgs/functors/io.png)
+
+Specifically three functions. `getLine` takes no arguments and gets user input:
+
+![](http://adit.io/imgs/functors/getLine.png)
+
