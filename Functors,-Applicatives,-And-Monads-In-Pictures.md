@@ -156,7 +156,7 @@ class List(Monad, Monoid, Applicative, Functor, list)
 Okay, okay, one last example: what happens when you apply a function to another function?
 
 ```python
-fmap(lambda x: x:+2, lambda y: y+3)
+fmap(lambda x: x+2, lambda y: y+3)
 ```
 
 ![](http://adit.io/imgs/functors/function_with_value.png)
