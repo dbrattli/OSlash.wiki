@@ -379,5 +379,41 @@ All three functions take a regular value (or no value) and return a wrapped valu
 ![](http://adit.io/imgs/functors/monad_io.png)
 
 ```python
-get_line >> read_file >> put_line
+get_line() >> read_file >> put_line
 ```
+
+Aw yeah! Front row seats to the monad show!
+
+Haskell also provides us with some syntactical sugar for monads, called do notation:
+
+```haskell
+foo = do
+    filename <- getLine
+    contents <- readFile filename
+    putStrLn contents
+```
+
+> Python does not have a do notation, so we have to write things a bit differently:
+
+```python
+foo = get_line() >> (lambda filename:
+      read_file(filename) >> (lambda contents:
+      put_line(contents)))
+```
+
+# Conclusion
+
+1. A functor is a data type that implements the `Functor` abstract base class.
+2. An applicative is a data type that implements the `Applicative` abstract base class.
+3. A monad is a data type that implements the `Monad` abstract base class.
+4. A `Maybe` implements all three, so it is a functor, an applicative, and a monad.
+
+What is the difference between the three?
+
+![](http://adit.io/imgs/functors/recap.png)
+
+* **functors**: you apply a function to a wrapped value using `fmap` or `%`
+* **applicatives**: you apply a wrapped function to a wrapped value using `*` or `lift_a`
+* **monads**: you apply a function that returns a wrapped value, to a wrapped value using >> or `lift_m`
+
+So, dear friend (I think we are friends by this point), I think we both agree that monads are easy and a SMART IDEA(tm). Now that you’ve wet your whistle on this guide, why not pull a Mel Gibson and grab the whole bottle. Check out LYAH’s [section on Monads](http://learnyouahaskell.com/a-fistful-of-monads). There’s a lot of things I’ve glossed over because Miran does a great job going in-depth with this stuff.
