@@ -1,4 +1,4 @@
-> This is a translation of [Functors, Applicatives, And Monads In Pictures](http://adit.io/posts/2013-04-17-functors,_applicatives,_and_monads_in_pictures.html). This time we tried to translate it from English to some other language, but from Haskell into Python. Hopefully this should make the article much easier to understand for people who don't know Haskell.
+> This is a translation of [Functors, Applicatives, And Monads In Pictures](http://adit.io/posts/2013-04-17-functors,_applicatives,_and_monads_in_pictures.html) from Haskell into Python. Hopefully this should make the article much easier to understand for people who don't know Haskell. All code samples uses the Python [OSlash](https://github.com/dbrattli/OSlash) library (Python 3 only).
 
 How to make the examples work with Python:
 ```bash
