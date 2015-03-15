@@ -241,7 +241,7 @@ Just 10
 Just 15
 ```
 
-And hey! There’s a method called `liftA2` that does the same thing:
+And hey! There’s a method called `lift_a2` that does the same thing:
 
 ```python
 >>> Just(5).lift_a2(lambda x,y: x*y, Just(3))
@@ -347,7 +347,37 @@ Now let’s mosey on over to another example: the `IO` monad:
 
 ![](http://adit.io/imgs/functors/io.png)
 
-Specifically three functions. `getLine` takes no arguments and gets user input:
+Specifically three functions. `get_line` (`getLine` in Haskell) takes no arguments and gets user input:
 
 ![](http://adit.io/imgs/functors/getLine.png)
 
+```python
+def get_line() -> IO:
+    return Get(lambda s: IO(s))
+```
+
+`read_file` (`readFile` in Haskell) takes a string (a filename) and returns that file’s contents:
+
+![](http://adit.io/imgs/functors/readFile.png)
+
+```python
+def read_file(filename) -> IO:
+    return ReadFile(filename, lambda s: IO(s))
+```
+
+`put_line` (`putStrLn` in Haskell) takes a string and prints it:
+
+![](http://adit.io/imgs/functors/putStrLn.png)
+
+```python
+def put_line(string) -> IO:
+    return Put(string, IO(()))
+```
+
+All three functions take a regular value (or no value) and return a wrapped value. We can chain all of these using `>>`!
+
+![](http://adit.io/imgs/functors/monad_io.png)
+
+```python
+get_line >> read_file >> put_line
+```
