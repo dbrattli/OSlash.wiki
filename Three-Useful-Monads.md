@@ -28,7 +28,7 @@ Everything works as expected. Now you decide that you want to log what happens i
 ![](http://adit.io/imgs/more_monads/half_with_log.png)
 
 ```python
->>> half = lambda x: (x//2, "I just halved %d! % x)
+>>> half = lambda x: (x//2, "I just halved %d!" % x)
 ```
 
 Okay, fine. Now what if you want to apply half a couple of times?
@@ -37,3 +37,24 @@ Okay, fine. Now what if you want to apply half a couple of times?
 
 **Spoilers**: it doesn’t happen automatically. You have to do it yourself:
 
+```python
+>>> final_value = (lambda v1, l1: (lambda v2, l2: (v2, l1+l2))(*half(v1)))(*half(8))
+```
+
+Yuck! That’s nowhere as nice as:
+
+```python
+>>> half(half(8))
+```
+
+And what if you have more functions that log things? There’s a pattern here: for each function that returns a log along with a value, we want to combine those logs. This is a side-effect, and monads are great at side effects!
+
+# The Writer monad
+
+![](http://adit.io/imgs/more_monads/writer_monad_on_a_horse.png)
+_Writer monad arriving on a horse_
+
+The Writer monad is cool. “Hey dude, I’ll handle the logging,” says Writer. “Go back to your clean code and crank up some Zeppelin!”
+Every writer has a log and a return value:
+
+![](http://adit.io/imgs/more_monads/writer_monad.png)
