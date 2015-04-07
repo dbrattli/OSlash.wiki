@@ -12,12 +12,21 @@ Here’s a function `half`:
 
 ![](http://adit.io/imgs/more_monads/half.png)
 
-And we can apply it a couple of times:
+In Python:
 
 ```python
 >>> half = lambda x: x//2
+```
+
+And we can apply it a couple of times:
+
+```python
 >>> half(half(8))
 2
+```
+
+Or we can compose the functions together:
+```python
 >>> from oslash.util import compose
 >>> compose(half, half)(8)
 2
@@ -38,7 +47,10 @@ Okay, fine. Now what if you want to apply half a couple of times?
 **Spoilers**: it doesn’t happen automatically. You have to do it yourself:
 
 ```python
->>> final_value = (lambda v1, l1: (lambda v2, l2: (v2, l1+l2))(*half(v1)))(*half(8))
+>>> final_value = (
+...    lambda v1, l1: (
+...        lambda v2, l2: (v2, l1+l2))(*half(v1))
+...    )(*half(8))
 ```
 
 Yuck! That’s nowhere as nice as:
