@@ -109,3 +109,39 @@ It returns a `Writer`:
 And we can use `run_writer` to extract the values from the `Writer`:
 
 ![](http://adit.io/imgs/more_monads/run_writer.png)
+
+```python
+>>> half(8).run_writer()
+(4, 'I just halved 8!')
+```
+
+But the cool part is, now we can chain calls to half with `>>`:
+
+```python
+>>> quarter = half(8) >> half
+>>> quarter.run_writer()
+(2, 'I just halved 8!I just halved 4!')
+```
+
+Here’s what’s happening:
+
+![](http://adit.io/imgs/more_monads/half_monad_chain.png)
+
+`>>` magically knows how to combine two writers, so we don’t have to write any of that tedious code ourselves! Here’s the full definition of `>>`:
+
+![](http://adit.io/imgs/more_monads/writer_bind_definition.png)
+
+Which is the same boilerplate code we had written before. Except now, `>>` takes care of it for us. Cool! We also used `return_`, which takes a value and puts it in a monad:
+
+![](http://adit.io/imgs/more_monads/writer_return_definition.png)
+
+```python
+Writer.return_(val) = Writer(val, "")
+```
+
+(**Note**: these definitions are _almost_ right. The real `Writer` monad allows us to use any `Monoid` as the log, not just strings. I have simplified it here a bit).
+Thanks, Writer monad!
+
+# The Reader Monad
+
+TBW
