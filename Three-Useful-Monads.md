@@ -70,3 +70,29 @@ The Writer monad is cool. “Hey dude, I’ll handle the logging,” says Writer
 Every writer has a log and a return value:
 
 ![](http://adit.io/imgs/more_monads/writer_monad.png)
+
+```python
+class Writer(Monad, Functor):
+
+    """The writer monad."""
+    ...
+```
+
+Writer lets us write code like this:
+
+```python
+>> half(8) >> half
+```
+
+Or you can use the `<=<` function, which does function composition with monads, to get:
+
+which is pretty darn close to `half . half $ 8`. Cool!
+You use `tell` to write something to the log. And `return_` puts a value in a Writer. Here’s our new `half` function:
+
+```python
+>>> half = lambda x: MonadWriter.tell(
+...                      "I just halved %s!" % x
+...                  ).bind(
+...                      lambda _: Writer.return_(x//2)
+...                  )
+```
