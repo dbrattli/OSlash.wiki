@@ -25,10 +25,11 @@ And we can apply it a couple of times:
 2
 ```
 
-Or we can compose the functions together:
+Or we can compose the functions together to a new function:
 ```python
 >>> from oslash.util import compose
->>> compose(half, half)(8)
+>>> quarter = compose(half, half)
+>>> quarter(8)
 2
 ```
 
@@ -84,12 +85,27 @@ Writer lets us write code like this:
 >> half(8) >> half
 ```
 
-Or you can use the `<=<` function, which does function composition with monads, to get:
+Or you can use the Monad `compose` function, which does function composition with monads, to get:
 
-which is pretty darn close to `half . half $ 8`. Cool!
+```python
+>>> from oslash.abc.monad import compose
+>>> quarter = compose(half, half)
+>>> quarter(8)
+2 :: I just halved 8!I just halved 4!
+```
+
+which is pretty darn close to `quarter(8)` that we used before. Cool!
 You use `tell` to write something to the log. And `return_` puts a value in a Writer. Here’s our new `half` function:
 
 ```python
 >>> return_, tell = Writer.return_, MonadWriter.tell
 >>> half = lambda x: tell("I just halved %s!" % x).bind(lambda _: return_(x//2))
 ```
+
+It returns a `Writer`:
+
+![](http://adit.io/imgs/more_monads/half_writer.png)
+
+And we can use `run_writer` to extract the values from the `Writer`:
+
+![](http://adit.io/imgs/more_monads/run_writer.png)
