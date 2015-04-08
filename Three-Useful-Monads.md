@@ -90,9 +90,6 @@ which is pretty darn close to `half . half $ 8`. Cool!
 You use `tell` to write something to the log. And `return_` puts a value in a Writer. Here’s our new `half` function:
 
 ```python
->>> half = lambda x: MonadWriter.tell(
-...                      "I just halved %s!" % x
-...                  ).bind(
-...                      lambda _: Writer.return_(x//2)
-...                  )
+>>> return_, tell = Writer.return_, MonadWriter.tell
+>>> half = lambda x: tell("I just halved %s!" % x).bind(lambda _: return_(x//2))
 ```
