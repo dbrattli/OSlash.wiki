@@ -53,16 +53,16 @@ When a value is wrapped in a context, you can’t apply a normal function to it:
 
 ![](http://adit.io/imgs/functors/no_fmap_ouch.png)
 
-This is where `fmap` comes in. `fmap` is from the street, `fmap` is hip to contexts. fmap knows how to apply functions to values that are wrapped in a context. For example, suppose you want to apply `(+3)` to `Just 2`. Use `fmap`:
+This is where `map` comes in (`fmap` in Haskell). `map` is from the street, `map` is hip to contexts. `map` knows how to apply functions to values that are wrapped in a context. For example, suppose you want to apply `(+3)` to `Just 2`. Use `map`:
 
 ```python
->>> Just(2).fmap(lambda x: x+3)
+>>> Just(2).map(lambda x: x+3)
 Just 5
 ```
 
 ![](http://adit.io/imgs/functors/fmap_apply.png)
 
-**Bam!** `fmap` shows us how it’s done! But how does `fmap` know how to apply the function?
+**Bam!** `map` shows us how it’s done! But how does `map` know how to apply the function?
 
 # Just what is a Functor, really?
 
@@ -74,45 +74,45 @@ In Python:
 ```python
 class Functor(metaclass=ABCMeta):
     @abstractmethod
-    def fmap(self, func) -> "Functor":
+    def map(self, func) -> "Functor":
         return NotImplemented
 ```
 
-A Functor is any data type that defines how `fmap` applies to it. Here’s how `fmap` works:
+A Functor is any data type that defines how `map` applies to it. Here’s how `map` works:
 
 ![](http://adit.io/imgs/functors/fmap_def.png)
 
 So we can do this:
 
 ```python
->>> Just(2).fmap(lambda x: x+3)
+>>> Just(2).map(lambda x: x+3)
 Just 5
 ```
 
-And `fmap` magically applies this function, because `Maybe` is a `Functor`. It specifies how `fmap` applies to `Just`s and `Nothing`s:
+And `map` magically applies this function, because `Maybe` is a `Functor`. It specifies how `fmap` applies to `Just`s and `Nothing`s:
 
 ```python
 class Just(Maybe):
-    def fmap(self, mapper) -> Maybe:
+    def map(self, mapper) -> Maybe:
         result = ...
         return Just(result)
 ```
 ```python
 class Nothing(Maybe):
-    def fmap(self, _) -> Maybe:
+    def map(self, _) -> Maybe:
         return Nothing()
 ```
 
-Here’s what is happening behind the scenes when we write `Just(2).fmap(lambda x: x+3)`:
+Here’s what is happening behind the scenes when we write `Just(2).map(lambda x: x+3)`:
 
 ![](http://adit.io/imgs/functors/fmap_just.png)
 
-So then you’re like, alright `fmap`, please apply `lambda x: x+3` to a Nothing?
+So then you’re like, alright `map`, please apply `lambda x: x+3` to a Nothing?
 
 ![](http://adit.io/imgs/functors/fmap_nothing.png)
 
 ```python
->>> Nothing().fmap(lambda x: x+3)
+>>> Nothing().map(lambda x: x+3)
 Nothing
 ```
 
@@ -120,7 +120,7 @@ Nothing
 
 _Bill O’Reilly being totally ignorant about the Maybe functor_
 
-Like Morpheus in the Matrix, `fmap` knows just what to do; you start with `Nothing`, and you end up with `Nothing`! `fmap` is zen. Now it makes sense why the `Maybe` data type exists. For example, here’s how you work with a database record in a language without `Maybe`:
+Like Morpheus in the Matrix, `map` knows just what to do; you start with `Nothing`, and you end up with `Nothing`! `map` is zen. Now it makes sense why the `Maybe` data type exists. For example, here’s how you work with a database record in a language without `Maybe`:
 
 ```python
 post = Post.find_by_id(1)
@@ -134,10 +134,10 @@ end
 But in Python:
 
 ```python
-find_post(1).fmap(get_post_title)
+find_post(1).map(get_post_title)
 ```
 
-If `find_post()` returns a post, we will get the title with `get_post_title`. If it returns `Nothing`, we will return `Nothing`! Pretty neat, huh? `%` (`<$>` in Haskell) is the infix version of `fmap`, so you will often see this instead:
+If `find_post()` returns a post, we will get the title with `get_post_title`. If it returns `Nothing`, we will return `Nothing`! Pretty neat, huh? `%` (`<$>` in Haskell) is the infix version of `map`, so you will often see this instead:
 
 ```python
 get_post_title % find_post(1)
@@ -156,7 +156,7 @@ class List(Monad, Monoid, Applicative, Functor, list)
 Okay, okay, one last example: what happens when you apply a function to another function?
 
 ```python
-fmap(lambda x: x+2, lambda y: y+3)
+map(lambda x: x+2, lambda y: y+3)
 ```
 
 ![](http://adit.io/imgs/functors/function_with_value.png)
@@ -178,7 +178,7 @@ The result is just another function!
 
 So functions are Functors too!
 
-> Note: Functions are not really `Functors` in Python, but you could see that it was actually quite easy to define an `fmap` function in Python that made it possible for us to compose functions.
+> It was actually quite easy to define an `fmap` function in Python that made it possible for us to compose functions.
 
 When you use fmap on a function, you’re just doing function composition!
 
@@ -265,7 +265,7 @@ Applicatives apply a wrapped function to a wrapped value:
 
 ![](http://adit.io/imgs/functors/applicative.png)
 
-Monads apply a function that returns a wrapped value to a wrapped value. Monads have a function `>>` (>>= in Haskell) (pronounced “bind”) to do this.
+Monads apply a function that returns a wrapped value to a wrapped value. Monads have a function `|` (>>= in Haskell) (pronounced “bind”) to do this.
 
 Let’s see an example. Good ol’ Maybe is a monad:
 
@@ -285,18 +285,18 @@ What if we feed it a wrapped value?
 
 ![](http://adit.io/imgs/functors/half_ouch.png)
 
-We need to use `>>` (`>>=` in Haskell) to shove our wrapped value into the function. Here’s a photo of `>>`:
+We need to use `|` (`>>=` in Haskell) to shove our wrapped value into the function. Here’s a photo of `|`:
 
 ![](http://adit.io/imgs/functors/plunger.jpg)
 
 Here’s how it works:
 
 ```python
->>> Just(3) >> half
+>>> Just(3) | half
 Nothing
->>> Just(4) >> half
+>>> Just(4) | half
 Just 2
->>> Nothing() >> half
+>>> Nothing() | half
 Nothing
 ```
 
@@ -314,7 +314,7 @@ class Monad(metaclass=ABCMeta):
         """
 ```
 
-Where bind (`>>` in Python, `>>=` in Haskell) is:
+Where bind (`|` in Python, `>>=` in Haskell) is:
 
 ![](http://adit.io/imgs/functors/bind_def.png)
 
@@ -335,7 +335,7 @@ And if you pass in a `Nothing` it’s even simpler:
 You can also chain these calls:
 
 ```python
->>> Just(20) >> half >> half >> half
+>>> Just(20) | half | half | half
 Nothing
 ```
 
@@ -374,12 +374,12 @@ def put_line(string) -> IO:
     return Put(string, IO(()))
 ```
 
-All three functions take a regular value (or no value) and return a wrapped value. We can chain all of these using `>>`!
+All three functions take a regular value (or no value) and return a wrapped value. We can chain all of these using `|`!
 
 ![](http://adit.io/imgs/functors/monad_io.png)
 
 ```python
-get_line() >> read_file >> put_line
+get_line() | read_file | put_line
 ```
 
 Aw yeah! Front row seats to the monad show!
@@ -396,8 +396,8 @@ foo = do
 > Python does not have a do notation, so we have to write things a bit differently:
 
 ```python
-foo = get_line() >> (lambda filename:
-      read_file(filename) >> (lambda contents:
+foo = get_line() | (lambda filename:
+      read_file(filename) | (lambda contents:
       put_line(contents)))
 ```
 
@@ -412,8 +412,8 @@ What is the difference between the three?
 
 ![](http://adit.io/imgs/functors/recap.png)
 
-* **functors**: you apply a function to a wrapped value using `fmap` or `%`
-* **applicatives**: you apply a wrapped function to a wrapped value using `*` or `lift_a`
-* **monads**: you apply a function that returns a wrapped value, to a wrapped value using >> or `lift_m`
+* **functors**: you apply a function to a wrapped value using `map` or `%`
+* **applicatives**: you apply a wrapped function to a wrapped value using `*` or `lift`
+* **monads**: you apply a function that returns a wrapped value, to a wrapped value using >> or `lift`
 
 So, dear friend (I think we are friends by this point), I think we both agree that monads are easy and a SMART IDEA(tm). Now that you’ve wet your whistle on this guide, why not pull a Mel Gibson and grab the whole bottle. Check out LYAH’s [section on Monads](http://learnyouahaskell.com/a-fistful-of-monads). There’s a lot of things I’ve glossed over because Miran does a great job going in-depth with this stuff.
