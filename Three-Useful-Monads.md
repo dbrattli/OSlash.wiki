@@ -82,44 +82,43 @@ class Writer(Monad, Functor):
 Writer lets us write code like this:
 
 ```python
->> half(8) >> half
+>> half(8) | half
 ```
 
 Or you can use the Monad `compose` function, which does function composition with monads, to get:
 
 ```python
->>> from oslash.abc.monad import compose
->>> quarter = compose(half, half)
+>>> quarter = Monad.compose(half, half)
 >>> quarter(8)
 2 :: I just halved 8!I just halved 4!
 ```
 
-which is pretty darn close to `quarter(8)` that we used before. Cool!
-You use `tell` to write something to the log. And `return_` puts a value in a Writer. Here’s our new `half` function:
+which is pretty darn close to `compose(half, half)` that we used before. Cool!
+You use `tell` to write something to the log. And `unit` puts a value in a Writer. Here’s our new `half` function:
 
 ```python
->>> return_, tell = Writer.return_, MonadWriter.tell
->>> half = lambda x: tell("I just halved %s!" % x).bind(lambda _: return_(x//2))
+>>> unit, tell = Writer.unit, MonadWriter.tell
+>>> half = lambda x: tell("I just halved %s!" % x).bind(lambda _: unit(x//2))
 ```
 
 It returns a `Writer`:
 
 ![](http://adit.io/imgs/more_monads/half_writer.png)
 
-And we can use `run_writer` to extract the values from the `Writer`:
+And we can use the `run` method to extract the values from the `Writer`:
 
 ![](http://adit.io/imgs/more_monads/run_writer.png)
 
 ```python
->>> half(8).run_writer()
+>>> half(8).run()
 (4, 'I just halved 8!')
 ```
 
-But the cool part is, now we can chain calls to half with `>>`:
+But the cool part is, now we can chain calls to half with `|`:
 
 ```python
->>> quarter = half(8) >> half
->>> quarter.run_writer()
+>>> quarter = half(8) | half
+>>> quarter.run()
 (2, 'I just halved 8!I just halved 4!')
 ```
 
@@ -127,16 +126,16 @@ Here’s what’s happening:
 
 ![](http://adit.io/imgs/more_monads/half_monad_chain.png)
 
-`>>` magically knows how to combine two writers, so we don’t have to write any of that tedious code ourselves! Here’s the full definition of `>>`:
+`|`  (>>= in Haskell) magically knows how to combine two writers, so we don’t have to write any of that tedious code ourselves! Here’s the full definition of `|`:
 
 ![](http://adit.io/imgs/more_monads/writer_bind_definition.png)
 
-Which is the same boilerplate code we had written before. Except now, `>>` takes care of it for us. Cool! We also used `return_`, which takes a value and puts it in a monad:
+Which is the same boilerplate code we had written before. Except now, `|` takes care of it for us. Cool! We also used `unit` ('return' in Haskell), which takes a value and puts it in a monad:
 
 ![](http://adit.io/imgs/more_monads/writer_return_definition.png)
 
 ```python
-Writer.return_(val) = Writer(val, "")
+Writer.unit(val) = Writer(val, "")
 ```
 
 (**Note**: these definitions are _almost_ right. The real `Writer` monad allows us to use any `Monoid` as the log, not just strings. I have simplified it here a bit).
