@@ -143,4 +143,67 @@ Thanks, Writer monad!
 
 # The Reader Monad
 
+Suppose you want to pass some config around to a lot of functions. Use the `Reader` monad:
+
+![](http://adit.io/imgs/more_monads/reader_monad.png)
+
+The reader monad lets you pass a value to all your functions behind the scenes. For example:
+
+```python
+unit = Reader.unit
+ask = MonadReader.ask
+
+greeter = ask() | (lambda name: unit("Hello, %s!" % name))
+```
+
+`greeter` returns a `Reader` monad:
+
+![](http://adit.io/imgs/more_monads/greeter_reader.png)
+
+Here’s how Reader is defined:
+
+```python
+class Reader(Monad, Applicative, Functor):
+    ...
+```
+
+Reader was always the renegade. The wild card. Reader is different because it’s only field is a function, and this is confusing to look at. But we both understand that you can use `run` (`runReader`in Haskell) to get that function:
+
+![](http://adit.io/imgs/more_monads/run_reader.png)
+
+And then you give this function some state, and it’s used in `greeter`:
+
+![](http://adit.io/imgs/more_monads/run_reader_expanded.png)
+
+```python
+>>> greeter.run()("adit")
+'Hello, adit!'
+```
+So when you use `|` (`>>=`in Haskell), you should get a `Reader` back. When you pass in a state to that reader, it should be passed through to every function in that monad.
+
+![](http://adit.io/imgs/more_monads/reader_bind_definition.png)
+
+```python
+m | k = Reader(lambda r: (k(m.run()(r))).run()(r))
+```
+
+`Reader` always was a little complex. The complex ones are the best.
+`unit`(`return` in Haskell) puts a value in a `Reader`:
+
+![](http://adit.io/imgs/more_monads/reader_return_definition.png)
+
+```python
+unit = Reader(lambda _: value)
+```
+
+And finally, `ask` gives you back the state that was passed in:
+
+```python
+ask = Reader(lambda x: x)
+```
+
+Want to spend some more time with Reader? Turn up the punk rock and [see this longer example](https://gist.github.com/egonSchiele/5752172).
+
+# The State Monad
+
 TBW
