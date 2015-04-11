@@ -193,13 +193,13 @@ m | k = Reader(lambda r: (k(m.run()(r))).run()(r))
 ![](http://adit.io/imgs/more_monads/reader_return_definition.png)
 
 ```python
-unit = Reader(lambda _: value)
+unit(value) = Reader(lambda _: value)
 ```
 
 And finally, `ask` gives you back the state that was passed in:
 
 ```python
-ask = Reader(lambda x: x)
+ask() = Reader(lambda x: x)
 ```
 
 Want to spend some more time with Reader? Turn up the punk rock and [see this longer example](https://gist.github.com/egonSchiele/5752172).
