@@ -98,6 +98,7 @@ You use `tell` to write something to the log. And `unit` puts a value in a Write
 
 ```python
 >>> unit, tell = Writer.unit, MonadWriter.tell
+>>>
 >>> half = lambda x: tell("I just halved %s!" % x).bind(lambda _: unit(x//2))
 ```
 
@@ -184,7 +185,7 @@ So when you use `|` (`>>=`in Haskell), you should get a `Reader` back. When you 
 ![](http://adit.io/imgs/more_monads/reader_bind_definition.png)
 
 ```python
-m | k = Reader(lambda r: (k(m.run()(r))).run()(r))
+m | k = Reader(lambda r: (k(m.run(r))).run(r))
 ```
 
 `Reader` always was a little complex. The complex ones are the best.
@@ -206,4 +207,61 @@ Want to spend some more time with Reader? Turn up the punk rock and [see this lo
 
 # The State Monad
 
-TBW
+The State monad is the Reader monad’s more impressionable best friend:
+
+![](http://adit.io/imgs/more_monads/state_monad.png)
+
+She’s exactly like the Reader monad, except you can write as well as read!
+Here’s how `State` is defined:
+
+```python
+class State(Monad, Functor):
+    ...
+```
+
+![](http://adit.io/imgs/more_monads/run_state_expanded.png)
+
+You can get the state with `get`, and change it with `put`. Here’s an example:
+
+```python
+>>> def greeter():
+...     state = get().bind(lambda name:
+...                        put("tintin").bind(
+...                            lambda _: unit("hello, %s!" % name)))
+...     return state
+...
+>>> greeter().run("adit")
+(hello, adit!, "tintin")
+```
+
+Nice! Reader was all like “you won’t change me”, but State is committed to this relationship and willing to change.
+The definitions for the `State` monad look pretty similar to the definitions for the `Reader` monad:
+`unit`:
+
+![](http://adit.io/imgs/more_monads/state_return_definition.png)
+
+```python
+    @classmethod
+    def unit(cls, value: Any) -> 'State':
+        return cls(lambda state: (value, state))
+```
+
+`bind` aka `|` (`>>=`in Haskell):
+
+![](http://adit.io/imgs/more_monads/state_bind_definition.png)
+
+```python
+   def bind(self, fn: Callable[[Any], 'State']) -> 'State':
+        def _(result, state):
+            return fn(result).run(state)
+        return State(lambda state: _(*self.run(state)))
+```
+
+![](http://adit.io/imgs/more_monads/conclusion.png)
+
+Writer. Reader. State. You added three powerful weapons to your Haskell arsenal today. Use them wisely.
+
+# References
+
+* [Why Monads are useful](http://sigfpe.blogspot.com/2006/08/you-could-have-invented-monads-and.html)
+* [A good explanation of the Reader monad](http://www.maztravel.com/haskell/readerMonad.html)
