@@ -343,6 +343,8 @@ Nothing
 
 Cool stuff! So now we know that Maybe is a Functor, an Applicative, and a Monad.
 
+## IO Monad
+
 Now let’s mosey on over to another example: the `IO` monad:
 
 ![](http://adit.io/imgs/functors/io.png)
