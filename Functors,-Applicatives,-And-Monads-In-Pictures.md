@@ -416,6 +416,6 @@ What is the difference between the three?
 
 * **functors**: you apply a function to a wrapped value using `map` or `%`
 * **applicatives**: you apply a wrapped function to a wrapped value using `*` or `lift`
-* **monads**: you apply a function that returns a wrapped value, to a wrapped value using ´|´ or `lift`
+* **monads**: you apply a function that returns a wrapped value, to a wrapped value using ´|´ or `bind`
 
 So, dear friend (I think we are friends by this point), I think we both agree that monads are easy and a SMART IDEA(tm). Now that you’ve wet your whistle on this guide, why not pull a Mel Gibson and grab the whole bottle. Check out LYAH’s [section on Monads](http://learnyouahaskell.com/a-fistful-of-monads). There’s a lot of things I’ve glossed over because Miran does a great job going in-depth with this stuff.
