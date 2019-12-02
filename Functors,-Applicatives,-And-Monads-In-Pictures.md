@@ -322,6 +322,22 @@ So `Maybe` is a Monad:
 
 ```python
 class Maybe(Monad, Monoid, Applicative, Functor, metaclass=ABCMeta):
+    ...
+
+class Just(Maybe):
+    def __init__(self, val):
+        self.val = val
+
+    def bind(self, func):
+        return Just(func(self.val))
+
+    ...
+
+class Nothing(Maybe):
+    def bind(self, func):
+        return Nothing()
+
+    ...
 ```
 
 Here it is in action with a Just 3!
