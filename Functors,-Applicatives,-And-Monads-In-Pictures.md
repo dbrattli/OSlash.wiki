@@ -329,7 +329,7 @@ class Just(Maybe):
         self.val = val
 
     def bind(self, func):
-        return Just(func(self.val))
+        return func(self.val)
 
     ...
 
